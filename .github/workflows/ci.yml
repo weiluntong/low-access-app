@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: corepack yarn install --immutable
+
+      - name: Typecheck
+        run: corepack yarn tsc --noEmit
+
+      # TODO: add once vitest is set up — `corepack yarn test`
+
+      - name: Build web bundle
+        run: corepack yarn build:web

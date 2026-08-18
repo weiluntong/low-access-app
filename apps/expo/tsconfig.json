@@ -1,0 +1,25 @@
+// NOT a project config. This file exists only to stop Expo generating its own.
+//
+// WHY IT EXISTS
+//   `expo start` runs TypeScriptProjectPrerequisite, which writes an
+//   apps/expo/tsconfig.json on every dev-server start UNLESS one already exists with
+//   an `extends` field. Expo's version extends expo/tsconfig.base, which does not set
+//   `strict`, so without this stub, this directory would be editor-checked more
+//   loosely than CI checks it, and the generated file would sit untracked forever.
+//   Expo reads this file, sees `extends` is already set, and returns without writing.
+//
+// DO NOT run `tsc -p apps/expo`
+//   That program resolves packages/ui/src/NativeToast.tsx through imports but does not
+//   include packages/ui/src/types.d.ts, which holds the `declare module 'tamagui'`
+//   augmentation. The result is a false "Property 'py' does not exist" error. It is not
+//   a real problem and does not appear in the editor, because a file's diagnostics come
+//   from its nearest tsconfig. For anything under packages/, that is the root config.
+//
+// WHY NO OTHER PACKAGE HAS ONE
+//   ../../tsconfig.json deliberately has no `include`, so it globs the entire repo.
+//   Every package is already covered by it. Adding tsconfig.json files to packages/*
+//   would not add coverage, instead it would carve the repo into separate programs, each with
+//   its own blind spots, exactly like the false error described above.
+//
+// The real config is ../../tsconfig.json. CI runs `tsc --noEmit` from the repo root.
+{ "extends": "../../tsconfig.json" }
