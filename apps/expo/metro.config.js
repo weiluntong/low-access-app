@@ -15,19 +15,22 @@ const config = getDefaultConfig(projectRoot)
 config.watchFolders = [workspaceRoot]
 // 2. Let Metro know where to resolve packages and in what order
 config.resolver.nodeModulesPaths = [
-  path.resolve(projectRoot, 'node_modules'),
-  path.resolve(workspaceRoot, 'node_modules'),
+	path.resolve(projectRoot, 'node_modules'),
+	path.resolve(workspaceRoot, 'node_modules'),
 ]
 // 3. Force Metro to resolve (sub)dependencies only from the `nodeModulesPaths`
 config.resolver.disableHierarchicalLookup = true
 
 // 4. Ignore Tauri build artifacts to prevent file watcher issues
 config.resolver.blockList = [
-  /.*\/apps\/tauri\/src-tauri\/target\/.*/,
-  /.*\/apps\/tauri\/src-tauri\/\.cargo\/.*/,
+	/.*\/apps\/tauri\/src-tauri\/target\/.*/,
+	/.*\/apps\/tauri\/src-tauri\/\.cargo\/.*/,
 ]
 
-config.transformer = { ...config.transformer, unstable_allowRequireContext: true }
+config.transformer = {
+	...config.transformer,
+	unstable_allowRequireContext: true,
+}
 config.transformer.minifierPath = require.resolve('metro-minify-terser')
 
 module.exports = config

@@ -5,16 +5,17 @@ import { Platform } from 'react-native'
  * Uses Google Fonts Noto Color Emoji as a fallback for systems without emoji fonts.
  */
 export const loadEmojiFont = () => {
-  if (Platform.OS === 'web' && typeof document !== 'undefined') {
-    // Load Google Fonts Noto Color Emoji
-    const link = document.createElement('link')
-    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap'
-    link.rel = 'stylesheet'
-    document.head.appendChild(link)
+	if (Platform.OS === 'web' && typeof document !== 'undefined') {
+		// Load Google Fonts Noto Color Emoji
+		const link = document.createElement('link')
+		link.href =
+			'https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap'
+		link.rel = 'stylesheet'
+		document.head.appendChild(link)
 
-    // Create comprehensive emoji CSS
-    const style = document.createElement('style')
-    style.textContent = `
+		// Create comprehensive emoji CSS
+		const style = document.createElement('style')
+		style.textContent = `
       @import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
 
       /* Global emoji font fallback with web font first */
@@ -52,7 +53,7 @@ export const loadEmojiFont = () => {
         font-family: 'Inter', sans-serif !important;
       }
     `
-    
-    document.head.appendChild(style)
-  }
+
+		document.head.appendChild(style)
+	}
 }

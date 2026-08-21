@@ -14,10 +14,13 @@
     "prebuild": "cd apps/expo && yarn prebuild",
     "build:web": "cd apps/expo && yarn build:web",
     "build:desktop": "cd apps/tauri && yarn tauri:build",
+    "build:desktop:debug": "cd apps/tauri && yarn tauri:build:debug",
     "build:ios": "cd apps/expo && yarn build:ios",
     "build:android": "cd apps/expo && yarn build:android",
     "build:all": "yarn build:web && yarn build:desktop && yarn build:ios && yarn build:android",
     "clean": "yarn workspaces foreach --all run clean && rm -rf node_modules .yarn/cache .yarn/install-state.gz",
+    "format": "prettier --write . && cargo fmt --all --manifest-path apps/tauri/src-tauri/Cargo.toml",
+    "format:check": "prettier --check . && cargo fmt --all --manifest-path apps/tauri/src-tauri/Cargo.toml -- --check",
     "upgrade:tamagui": "yarn up '*tamagui*'@latest '@tamagui/*'@latest",
     "upgrade:tamagui:canary": "yarn up '*tamagui*'@canary '@tamagui/*'@canary",
     "check-tamagui": "tamagui check"
