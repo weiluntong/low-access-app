@@ -49,10 +49,10 @@ pub async fn start_oauth_server() -> Result<OAuthServerInfo, String> {
 					if let Some(sender) = tx.lock().await.take() {
 						let _ = sender.send(format!("ERROR: {}", error));
 					}
-				} else if let Some(id_token) = params.get("id_token") {
-					if let Some(sender) = tx.lock().await.take() {
-						let _ = sender.send(id_token.clone());
-					}
+				} else if let Some(id_token) = params.get("id_token")
+					&& let Some(sender) = tx.lock().await.take()
+				{
+					let _ = sender.send(id_token.clone());
 				}
 				Ok::<_, warp::Rejection>(warp::reply::with_status("OK", warp::http::StatusCode::OK))
 			}

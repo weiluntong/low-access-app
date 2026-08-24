@@ -7,13 +7,7 @@
   "types": "./src",
   "main": "src/index.tsx",
   "module:jsx": "src",
-  "files": [
-    "types",
-    "dist"
-  ],
   "scripts": {
-    "build": "tamagui-build --skip-types",
-    "watch": "tamagui-build --skip-types --watch",
     "clean": "rm -rf dist"
   },
   "dependencies": {

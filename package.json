@@ -7,23 +7,27 @@
     "./packages/*"
   ],
   "scripts": {
-    "web": "cd apps/expo && yarn web",
-    "desktop": "cd apps/tauri && yarn tauri:dev",
-    "ios": "cd apps/expo && yarn ios",
-    "android": "cd apps/expo && yarn android",
-    "prebuild": "cd apps/expo && yarn prebuild",
-    "build:web": "cd apps/expo && yarn build:web",
+    "build:all": "yarn build:web && yarn build:desktop && yarn build:ios && yarn build:android",
+    "build:android": "cd apps/expo && yarn build:android",
     "build:desktop": "cd apps/tauri && yarn tauri:build",
     "build:desktop:debug": "cd apps/tauri && yarn tauri:build:debug",
     "build:ios": "cd apps/expo && yarn build:ios",
-    "build:android": "cd apps/expo && yarn build:android",
-    "build:all": "yarn build:web && yarn build:desktop && yarn build:ios && yarn build:android",
+    "build:web": "cd apps/expo && yarn build:web",
+    "check": "yarn check:format && yarn check:type && yarn check:lint",
+    "check:format": "prettier --check . && cd apps/tauri && yarn check:format",
+    "check:lint": "eslint . && cd apps/tauri && yarn check:lint",
+    "check:type": "tsc --noEmit && cd apps/tauri && yarn check:type",
     "clean": "yarn workspaces foreach --all run clean && rm -rf node_modules .yarn/cache .yarn/install-state.gz",
-    "format": "prettier --write . && cargo fmt --all --manifest-path apps/tauri/src-tauri/Cargo.toml",
-    "format:check": "prettier --check . && cargo fmt --all --manifest-path apps/tauri/src-tauri/Cargo.toml -- --check",
-    "upgrade:tamagui": "yarn up '*tamagui*'@latest '@tamagui/*'@latest",
-    "upgrade:tamagui:canary": "yarn up '*tamagui*'@canary '@tamagui/*'@canary",
-    "check-tamagui": "tamagui check"
+    "dev:android": "cd apps/expo && yarn dev:android",
+    "dev:desktop": "cd apps/tauri && yarn tauri:dev",
+    "dev:ios": "cd apps/expo && yarn dev:ios",
+    "dev:prebuild": "cd apps/expo && yarn dev:prebuild",
+    "dev:web": "cd apps/expo && yarn dev:web",
+    "fix": "yarn fix:lint && yarn fix:format",
+    "fix:format": "prettier --write . && cd apps/tauri && yarn fix:format",
+    "fix:lint": "eslint . --fix && cd apps/tauri && yarn fix:lint",
+    "tamagui:check": "tamagui check",
+    "tamagui:upgrade": "yarn up '*tamagui*'@latest '@tamagui/*'@latest"
   },
   "resolutions": {
     "react": "19.0.0",
@@ -43,5 +47,12 @@
   "engines": {
     "node": "22",
     "npm": "10.8"
+  },
+  "devDependencies": {
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.11.0",
+    "typescript-eslint": "^8.68.0"
   }
 }

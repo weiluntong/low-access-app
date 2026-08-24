@@ -3,7 +3,7 @@
   "productName": "LOW Access",
   "identifier": "low.access.desktop",
   "build": {
-    "beforeDevCommand": "cd ../expo && yarn web",
+    "beforeDevCommand": "cd ../expo && yarn dev:web",
     "devUrl": "http://localhost:8081",
     "beforeBuildCommand": "cd ../expo && yarn build:web",
     "frontendDist": "../../expo/dist"
