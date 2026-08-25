@@ -4,6 +4,7 @@
   "scripts": {
     "check:format": "cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check",
     "check:lint": "cargo clippy --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings",
+    "check:test": "cargo test --all-targets --manifest-path src-tauri/Cargo.toml",
     "check:type": "cargo check --all-targets --manifest-path src-tauri/Cargo.toml",
     "clean": "rm -rf node_modules src-tauri/target src-tauri/gen",
     "fix:format": "cargo fmt --all --manifest-path src-tauri/Cargo.toml",

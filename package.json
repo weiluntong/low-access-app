@@ -13,15 +13,17 @@
     "build:desktop:debug": "cd apps/tauri && yarn tauri:build:debug",
     "build:ios": "cd apps/expo && yarn build:ios",
     "build:web": "cd apps/expo && yarn build:web",
-    "check": "yarn check:format && yarn check:type && yarn check:lint",
+    "check": "yarn check:format && yarn check:type && yarn check:lint && yarn check:test",
     "check:format": "prettier --check . && cd apps/tauri && yarn check:format",
     "check:lint": "eslint . && cd apps/tauri && yarn check:lint",
+    "check:test": "vitest run && cd apps/tauri && yarn check:test",
     "check:type": "tsc --noEmit && cd apps/tauri && yarn check:type",
     "clean": "yarn workspaces foreach --all run clean && rm -rf node_modules .yarn/cache .yarn/install-state.gz",
     "dev:android": "cd apps/expo && yarn dev:android",
     "dev:desktop": "cd apps/tauri && yarn tauri:dev",
     "dev:ios": "cd apps/expo && yarn dev:ios",
     "dev:prebuild": "cd apps/expo && yarn dev:prebuild",
+    "dev:test": "vitest",
     "dev:web": "cd apps/expo && yarn dev:web",
     "fix": "yarn fix:lint && yarn fix:format",
     "fix:format": "prettier --write . && cd apps/tauri && yarn fix:format",
@@ -49,10 +51,12 @@
     "npm": "10.8"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.11",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.11.0",
-    "typescript-eslint": "^8.68.0"
+    "typescript-eslint": "^8.68.0",
+    "vitest": "^4.1.11"
   }
 }

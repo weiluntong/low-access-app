@@ -52,7 +52,8 @@ jobs:
       - name: Lint
         run: corepack yarn check:lint
 
-      # TODO: add once vitest is set up — `corepack yarn check:test`
+      - name: Test
+        run: corepack yarn check:test
 
       - name: Build web bundle
         run: corepack yarn build:web

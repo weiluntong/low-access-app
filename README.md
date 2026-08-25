@@ -84,10 +84,26 @@ packages/app/features/
 
 ## Development
 
+### Branching
+
 `master` is release-only. Work happens on `dev`; branch features off `dev`.
 
 Rebase feature branches onto `dev` rather than merging `dev` into them — commits stay intact and history stays linear, with no merge commits. Feature branches are personal, so force-pushing them (`--force-with-lease`) is expected. `dev` into `master` should fast-forward.
 
+### Checks
+
 CI runs on every branch except `master` and will reject unformatted code, type errors, lint errors, or a bundle that fails to build. `yarn check` runs the same checks locally; `yarn fix` repairs what it can.
 
 Type checking is not part of the build. Metro and Babel strip types without checking them, so `tsc --noEmit` is the only thing that verifies them — which is why CI runs it as a separate step rather than relying on the build to fail.
+
+### Writing tests
+
+There is no coverage target. Coverage counts lines that ran, not behaviour that is guaranteed. Aim for tests that would catch a mistake instead.
+
+**Test the logic, not the values.**
+
+If the output is _derived_ from the input, the derivation can be wrong, so assert it. `checkBackendHealthRaw` turning an ok response into `true` is derivation, because it could be inverted.
+
+If the output is a _value someone chose_ (eg. a colour, a label, a duration), the code cannot be wrong about it, only out of date. Asserting those turns every design change into a test failure that tells you nothing.
+
+Where a function does both, like a lookup mapping a status to a message, assert the mapping. You will end up coupled to the value, because it is the only handle the mapping exposes.

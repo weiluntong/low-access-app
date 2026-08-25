@@ -3,6 +3,7 @@
 .yarn/
 
 # Build output
+**/coverage/
 **/dist/
 **/build/
 **/types/
