@@ -3,6 +3,7 @@
 .yarn/
 
 # Build output
+**/coverage/
 **/dist/
 **/build/
 **/types/
@@ -68,8 +69,6 @@ yarn-error.log*
 # IDE
 .vscode/
 .idea/
-tsconfig.json
-tsconfig.base.json
 *.suo
 *.ntvs*
 *.njsproj

@@ -3,6 +3,6 @@
  */
 
 export * from './platform'
-export * from './persistence' 
+export * from './persistence'
 export * from './backend-api'
 export * from './oauth'

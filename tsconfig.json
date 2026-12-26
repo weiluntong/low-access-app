@@ -1,0 +1,32 @@
+// No `include` on purpose: the default globs the whole repo, so new packages are
+// covered automatically. Adding one turns coverage into a list someone must maintain.
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "**/.expo",
+    "**/.tamagui",
+    "**/target"
+  ]
+}

@@ -3,15 +3,14 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "web": "yarn expo start -c --web",
-    "android": "yarn expo run:android",
-    "ios": "yarn fix-xcode-env && yarn expo run:ios",
-    "prebuild": "yarn expo prebuild",
-    "build:web": "yarn expo export --platform web",
     "build:android": "yarn expo export --platform android",
     "build:ios": "yarn expo export --platform ios",
-    "fix-xcode-env": "node scripts/fix-xcode-env.mjs",
-    "clean": "rm -rf .expo .tamagui node_modules dist"
+    "build:web": "yarn expo export --platform web",
+    "clean": "rm -rf .expo .tamagui node_modules dist",
+    "dev:android": "yarn expo run:android",
+    "dev:ios": "node scripts/fix-xcode-env.mjs && yarn expo run:ios",
+    "dev:prebuild": "yarn expo prebuild",
+    "dev:web": "yarn expo start -c --web"
   },
   "dependencies": {
     "@babel/runtime": "^7.26.0",

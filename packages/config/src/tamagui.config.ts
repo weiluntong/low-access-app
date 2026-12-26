@@ -4,14 +4,14 @@ import { bodyFont, headingFont } from './fonts'
 import { animations } from './animations'
 
 export const config = createTamagui({
-  ...defaultConfig,
-  animations,
-  fonts: {
-    body: bodyFont,
-    heading: headingFont,
-  },
-  settings:{
-    ...defaultConfig.settings,
-    onlyAllowShorthands: false
-  }
+	...defaultConfig,
+	animations,
+	fonts: {
+		body: bodyFont,
+		heading: headingFont,
+	},
+	settings: {
+		...defaultConfig.settings,
+		onlyAllowShorthands: false,
+	},
 })

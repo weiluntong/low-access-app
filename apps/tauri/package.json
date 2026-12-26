@@ -2,10 +2,17 @@
   "name": "low-access-desktop",
   "private": true,
   "scripts": {
+    "check:format": "cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check",
+    "check:lint": "cargo clippy --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings",
+    "check:test": "cargo test --all-targets --manifest-path src-tauri/Cargo.toml",
+    "check:type": "cargo check --all-targets --manifest-path src-tauri/Cargo.toml",
+    "clean": "rm -rf node_modules src-tauri/target src-tauri/gen",
+    "fix:format": "cargo fmt --all --manifest-path src-tauri/Cargo.toml",
+    "fix:lint": "cargo clippy --fix --allow-dirty --all-targets --manifest-path src-tauri/Cargo.toml",
     "tauri": "tauri",
-    "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
-    "clean": "rm -rf node_modules src-tauri/target src-tauri/gen"
+    "tauri:build:debug": "tauri build --debug",
+    "tauri:dev": "tauri dev"
   },
   "dependencies": {
     "@tauri-apps/api": "^2",
