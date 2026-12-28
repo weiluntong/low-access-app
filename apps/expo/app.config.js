@@ -39,7 +39,7 @@ export default {
 		},
 		plugins: ['expo-router', 'expo-font'],
 		experiments: {
-			typedRoutes: true,
+			typedRoutes: false,
 		},
 	},
 }

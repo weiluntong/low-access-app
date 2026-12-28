@@ -1,5 +1,5 @@
-import { Card, XStack, YStack, Text, Paragraph, Button, H3 } from 'tamagui'
-import { Platform } from 'react-native'
+import type { ReactNode } from 'react'
+import { Card, XStack, YStack, Text, Button, H3 } from 'tamagui'
 import type { UserInfo } from 'app'
 import { getStatusColors, getStatusMessage } from './utils/user-status'
 
@@ -8,10 +8,7 @@ interface UserInfoCardProps {
 	onLogout: () => void
 	onRefresh?: () => void
 	isRefreshing?: boolean
-	tailscaleToken?: string | null
-	isGeneratingToken?: boolean
-	onGenerateToken?: () => void
-	onCopyToken?: () => void
+	children?: ReactNode
 }
 
 export const UserInfoCard = ({
@@ -19,10 +16,7 @@ export const UserInfoCard = ({
 	onLogout,
 	onRefresh,
 	isRefreshing = false,
-	tailscaleToken,
-	isGeneratingToken = false,
-	onGenerateToken,
-	onCopyToken,
+	children,
 }: UserInfoCardProps) => {
 	const colors = getStatusColors(user.status)
 	const statusInfo = getStatusMessage(user.status)
@@ -106,77 +100,13 @@ export const UserInfoCard = ({
 						</YStack>
 					)}
 
-					{user.status === 'approved' && onGenerateToken && (
+					{user.status === 'approved' && children && (
 						<YStack
-							gap="$3"
 							paddingTop="$2"
 							borderTopWidth={1}
 							borderTopColor={colors.border}
 						>
-							<YStack gap="$2">
-								<Text fontSize="$4" fontWeight="600" color={colors.text}>
-									🔗 Tailscale Authentication
-								</Text>
-								<Paragraph fontSize="$3" color={colors.accent}>
-									{Platform.OS === 'web'
-										? 'Generate and copy your authentication token for Tailscale CLI'
-										: 'Generate your authentication token for Tailscale mobile app'}
-								</Paragraph>
-							</YStack>
-
-							<Button
-								size="$4"
-								theme="green"
-								width="100%"
-								onPress={onGenerateToken}
-								disabled={isGeneratingToken}
-							>
-								{isGeneratingToken
-									? '🔄 Generating...'
-									: '🎟️ Generate Tailscale Token'}
-							</Button>
-
-							{tailscaleToken && (
-								<YStack gap="$3">
-									<Card
-										padding="$3"
-										backgroundColor="$backgroundPress"
-										borderColor="$borderColor"
-										bordered
-									>
-										<Text
-											fontSize="$3"
-											fontFamily="$body"
-											color="$color11"
-											numberOfLines={3}
-											ellipsizeMode="middle"
-											userSelect="all"
-											className="numeric-text"
-										>
-											{tailscaleToken}
-										</Text>
-									</Card>
-
-									<XStack gap="$2">
-										<Button
-											flex={1}
-											size="$3"
-											theme="blue"
-											onPress={onCopyToken}
-										>
-											📋 Copy Token
-										</Button>
-									</XStack>
-
-									<Paragraph
-										fontSize="$2"
-										color={colors.accent}
-										textAlign="center"
-									>
-										Use this token with: tailscale login --authkey [token]
-									</Paragraph>
-								</YStack>
-							)}
+							{children}
 						</YStack>
 					)}
 
