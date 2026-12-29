@@ -1,24 +1,26 @@
 import { Platform } from 'react-native'
 
+// The bundler copies the file into the build and hands back where it ended up
+const emojiFont = require('../../assets/NotoColorEmoji.ttf')
+
 /**
  * Loads emoji fonts for consistent emoji rendering across platforms.
- * Uses Google Fonts Noto Color Emoji as a fallback for systems without emoji fonts.
+ * Uses a bundled Noto Color Emoji as a fallback for systems without emoji fonts.
  */
 export const loadEmojiFont = () => {
 	if (Platform.OS === 'web' && typeof document !== 'undefined') {
-		// Load Google Fonts Noto Color Emoji
-		const link = document.createElement('link')
-		link.href =
-			'https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap'
-		link.rel = 'stylesheet'
-		document.head.appendChild(link)
-
 		// Create comprehensive emoji CSS
 		const style = document.createElement('style')
 		style.textContent = `
-      @import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
+      /* Bundled bitmap (CBDT) build. Don't swap in Google Fonts or a COLRv1
+         build: COLRv1 crashes the WebKit renderer in the Linux AppImage. */
+      @font-face {
+        font-family: 'Noto Color Emoji';
+        src: url('${emojiFont.uri ?? emojiFont}') format('truetype');
+        font-display: swap;
+      }
 
-      /* Global emoji font fallback with web font first */
+      /* Global emoji font fallback with bundled font first */
       * {
         font-family: 'Inter', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Twemoji Mozilla', 'Android Emoji', sans-serif !important;
       }
