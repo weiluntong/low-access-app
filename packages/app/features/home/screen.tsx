@@ -6,12 +6,11 @@ import {
 	ConnectionErrorBanner,
 	LoginScreen,
 	UserInfoCard,
-	TailscaleSection,
 	ScrollView,
 } from '@low-access/ui'
 import { Platform } from 'react-native'
-import { useAuth, useJoinTailnet, useTailscale } from './hooks'
-import { detectPlatform } from './utils/platform'
+import { useAuth } from './hooks'
+import { TailscaleContainer } from './TailscaleContainer'
 
 export function HomeScreen() {
 	const {
@@ -25,16 +24,6 @@ export function HomeScreen() {
 		handleLogout,
 		refreshUserStatus,
 	} = useAuth()
-
-	const {
-		tailscaleToken,
-		isGeneratingToken,
-		generateTailscaleToken,
-		copyTokenToClipboard,
-	} = useTailscale(idToken)
-
-	const { joinStatus, joinTailnet } = useJoinTailnet()
-	const { isTauriApp } = detectPlatform()
 
 	return (
 		<ScrollView
@@ -84,15 +73,7 @@ export function HomeScreen() {
 								onRefresh={refreshUserStatus}
 								isRefreshing={isLoading}
 							>
-								<TailscaleSection
-									isDesktopApp={isTauriApp}
-									joinStatus={joinStatus}
-									onJoin={joinTailnet}
-									tailscaleToken={tailscaleToken}
-									isGeneratingToken={isGeneratingToken}
-									onGenerateToken={generateTailscaleToken}
-									onCopyToken={copyTokenToClipboard}
-								/>
+								<TailscaleContainer idToken={idToken} />
 							</UserInfoCard>
 						)}
 					</>
