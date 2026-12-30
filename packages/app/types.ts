@@ -5,3 +5,10 @@ export interface UserInfo {
 	status?: string
 	picture?: string
 }
+
+export type JoinStatus =
+	| 'idle'
+	| 'joining'
+	| 'joined'
+	| 'not-installed'
+	| 'failed'

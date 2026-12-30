@@ -10,7 +10,8 @@ import {
 	ScrollView,
 } from '@low-access/ui'
 import { Platform } from 'react-native'
-import { useAuth, useTailscale } from './hooks'
+import { useAuth, useJoinTailnet, useTailscale } from './hooks'
+import { detectPlatform } from './utils/platform'
 
 export function HomeScreen() {
 	const {
@@ -31,6 +32,9 @@ export function HomeScreen() {
 		generateTailscaleToken,
 		copyTokenToClipboard,
 	} = useTailscale(idToken)
+
+	const { joinStatus, joinTailnet } = useJoinTailnet()
+	const { isTauriApp } = detectPlatform()
 
 	return (
 		<ScrollView
@@ -81,6 +85,9 @@ export function HomeScreen() {
 								isRefreshing={isLoading}
 							>
 								<TailscaleSection
+									isDesktopApp={isTauriApp}
+									joinStatus={joinStatus}
+									onJoin={joinTailnet}
 									tailscaleToken={tailscaleToken}
 									isGeneratingToken={isGeneratingToken}
 									onGenerateToken={generateTailscaleToken}
